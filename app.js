@@ -1243,7 +1243,7 @@ app.delete("/empresas/:id", verificarAdm, async (req, res) => {
     }
 });
 
-app.get("/setores-empresa", (req, res) => {
+app.get("/setores-empresa", verificarLogin, (req, res) => {
     if (!req.session.usuario) {
         return res.status(401).json({
             sucesso: false,
@@ -1897,7 +1897,7 @@ app.get("/dashboard", verificarLogin, (req, res) => {
     });
 });
 
-app.get("/publicacoes", (req, res) => {
+app.get("/publicacoes", verificarLogin, (req, res) => {
     if (!req.session.usuario) {
         return res.status(401).json({
             sucesso: false,
@@ -1958,7 +1958,7 @@ app.get("/publicacoes", (req, res) => {
     });
 });
 
-app.post("/publicacoes", (req, res) => {
+app.post("/publicacoes", verificarLogin, (req, res) => {
 
     const { conteudo, tipo } = req.body;
 
@@ -2013,7 +2013,7 @@ app.post("/publicacoes", (req, res) => {
     );
 });
 
-app.put("/publicacoes/:id", (req, res) => {
+app.put("/publicacoes/:id", verificarLogin, (req, res) => {
     if (!req.session.usuario) {
         return res.status(401).json({
             sucesso: false,
@@ -2087,7 +2087,7 @@ app.put("/publicacoes/:id", (req, res) => {
     );
 });
 
-app.delete("/publicacoes/:id", (req, res) => {
+app.delete("/publicacoes/:id", verificarLogin, (req, res) => {
     if (!req.session.usuario) {
         return res.status(401).json({
             sucesso: false,
