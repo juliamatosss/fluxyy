@@ -1,0 +1,33 @@
+{
+  "name": "fluxy",
+  "version": "1.0.0",
+  "description": "A **Fluxy** é uma plataforma web desenvolvida como proposta prática do TCC **“Cultura de Colaboração e Tecnologia: Métodos Ágeis e Trabalho em Equipe”**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maducrc/FLUXY.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Maducrc/FLUXY/issues"
+  },
+  "homepage": "https://github.com/Maducrc/FLUXY#readme",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.2",
+    "ollama": "^0.6.4",
+    "openai": "^7.65.0"
+  }
+}

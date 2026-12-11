@@ -1,0 +1,286 @@
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modal.css">
+
+<body>
+
+    <div class="layout">
+
+        <!-- Inicio SideBar-->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <img src="/img/logo.png" alt="Fluxy">
+            </div>
+
+            <nav class="menu">
+
+                <div class="menu-espacamento">
+
+                    <a href="/dashboard" class="menu-item ativo">
+                        <i class="bi bi-house-door"></i>
+                        <span>Geral</span>
+                    </a>
+
+                    <a href="/acompanhamentos" class="menu-item">
+                        <i class="bi bi-chat-square-text"></i>
+                        <span>Acompanhamentos</span>
+                    </a>
+
+                    <a href="/calendario" class="menu-item">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Calendário</span>
+                    </a>
+
+                    <a href="/pendencias" class="menu-item">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span>Pendências</span>
+                    </a>
+
+                    <a href="/indicadores" class="menu-item">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Indicadores</span>
+                    </a>
+
+                    <a href="/inteligencia" class="menu-item">
+                        <i class="bi bi-stars"></i>
+                        <span>Fluxy Intelligence</span>
+                    </a>
+
+                    <!-- Adição exclusiva na Sidebar para o Administrador da Empresa -->
+                    <% if (usuario.perfil === 'admin_empresa') { %>
+                        <div class="dropdown-divider my-2"></div>
+                        <a href="/cadastro-setor" class="menu-item">
+                            <i class="bi bi-diagram-3"></i>
+                            <span>Setores</span>
+                        </a>
+                        <a href="/cadastro" class="menu-item">
+                            <i class="bi bi-people"></i>
+                            <span>Usuários</span>
+                        </a>
+                    <% } %>
+
+                </div>
+
+                <div class="menu-final">
+
+                    <a href="/configuracoes" class="menu-item config" id="btnConfig">
+                        <i class="bi bi-gear"></i>
+                        <span>Configurações</span>
+                    </a>
+
+                    <a href="/logout" class="menu-item sair" id="btnLogout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Sair</span>
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </aside>
+        <!-- Fim SideBar-->
+
+        <!-- Inicio Conteúdo Principal-->
+         <main class="conteudo" id="paginaGeral" data-usuario-id="<%= usuario.id %>">
+
+            <header class="topo">
+
+                <div>
+                    <h1>Geral</h1>
+                    <p>Comunicação Entre Todos os Setores</p>
+                </div>
+
+                <div class="usuario-topo">
+
+                    <i></i>
+                    <div class="avatar"> <%= usuario.sigla %></div>
+
+                    <div>
+                        <strong> <%= usuario.nome %></strong>
+                        <small> <%= usuario.setor%></small>
+                    </div>
+
+                </div>
+            
+            </header>
+
+            <section class="novo-comunicado">
+
+                <div class="avatar-comunicado">
+                    <%= usuario.sigla %>
+                </div>
+
+                <div class="comunicado-conteudo">
+
+                    <textarea id="conteudoPublicacao" placeholder="Compartilhe algo novo com todos os setores..."></textarea>
+
+                    <div class="comunicado-acoes">
+
+                        <div class="categoria-publicacao">
+                            <label for="tipoPublicacao" id="tittle-categoria">Categoria:</label>
+
+                            <select id="tipoPublicacao">
+                                <option value="Aviso">Aviso</option>
+                                <option value="Agendamento">Agendamento</option>
+                                <option value="Comunicado">Comunicado</option>
+                                <option value="Atualização">Atualização</option>
+                            </select>
+                        </div>
+
+                        <div class="icones-comunicado">
+
+                            <button type="button">
+                                <i class="bi bi-paperclip"></i>
+                            </button>
+
+                             <button type="button">
+                                <i class="bi bi-emoji-smile"></i>
+                            </button>
+
+                        </div>
+
+                         <button id="btnPublicar" type="button" class="btn-publicar">Publicar</button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="feed">
+
+                <div class="feed-topo"> 
+
+                    <h2>Feed Geral</h2>
+
+                    <div class="filtro">
+                        <label for="filtroSetor">Setor:</label>
+
+                        <select id="filtroSetor">
+                            <option value="todos">Todos os setores</option>
+                        </select>
+
+                        <label for="filtroTipo">Categoria:</label>
+
+                        <select id="filtroTipo">
+                            <option value="todos">Todas</option>
+                            <option value="Aviso">Aviso</option>
+                            <option value="Agendamento">Agendamento</option>
+                            <option value="Comunicado">Comunicado</option>
+                            <option value="Atualização">Atualização</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="lista-comunicados" id="listaComunicados">
+
+                </div>
+
+            </section>
+
+        </main>
+        <!-- Fim conteúdo Principal-->
+
+        <!-- Início Lateral-->
+        <aside class="laretal">
+
+            <section class="card-lateral">
+                <h2>Agenda Geral</h2>
+
+                <div id="listaAgendaGeral">
+                    Oi
+                </div>
+            </section>
+
+            <section class="card-lateral">
+                    <h2>Pendências Entre Setores</h2>
+
+                    <div class="lista-pendencias-dashboard">
+
+                        <% if (!pendencias || pendencias.length === 0) { %>
+
+                            <div class="sem-pendencias">
+                                <p>Nenhuma pendência em aberto por enquanto!</p>
+                            </div>
+
+                        <% } else { %>
+
+                            <% pendencias.forEach(pendencia => { %>
+
+                                <div class="pendencia-dashboard">
+
+                                    <div class="pendencia-dashboard-info">
+                                        <h3><%= pendencia.titulo %></h3>
+
+                                        <p>
+                                            <i class="bi bi-diagram-3"></i>
+                                            <%= pendencia.setores_responsaveis || 'Geral' %>
+                                        </p>
+                                    </div>
+
+                                    <div class="pendencia-dashboard-detalhes">
+
+                                        <span class="prazo-pendencia">
+                                            <i class="bi bi-calendar-event"></i>
+
+                                            <%= pendencia.prazo ? new Date(pendencia.prazo).toLocaleDateString('pt-BR', 
+                                            { timeZone: 'UTC' }) : 'Sem prazo' %>
+                                        </span>
+
+                                        <span class="impacto-pendencia
+                                            <%= pendencia.impacto >= 7.5 ? 'impacto-alto' :
+                                                pendencia.impacto >= 4.5 ? 'impacto-medio' :
+                                                'impacto-baixo' %>">
+
+                                            <%= pendencia.impacto >= 7.5 ? 'Alto impacto' :
+                                                pendencia.impacto >= 4.5 ? 'Médio impacto' :
+                                                'Baixo impacto' %>
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+
+                        <% } %>
+
+                    </div>
+            </section>
+
+        </aside>
+        <!-- Fim Lateral -->
+
+    </div>
+
+    <div class="modal-fluxy-overlay" id="modalFluxy" hidden>
+        <section class="modal-fluxy" role="dialog" aria-modal="true" aria-labelledby="modalFluxyTitulo" aria-describedby="modalFluxyMensagem">
+            <div class="modal-fluxy-icone" id="modalFluxyIcone">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+            <h2 id="modalFluxyTitulo">Tudo certo!</h2>
+            <p id="modalFluxyMensagem">A ação foi concluída com sucesso.</p>
+
+            <div class="modal-fluxy-acoes">
+                <button type="button" id="modalFluxyCancelar" class="modal-fluxy-cancelar" hidden>Cancelar</button>
+                <button type="button" id="modalFluxyConfirmar" class="modal-fluxy-confirmar">Ok</button>
+            </div>
+        </section>
+    </div>
+    <!-- Modelo de Modal F -->
+
+    <!-- JS -->
+    <script src="/js/inicio.js"></script>
+    <script src="/js/agenda-geral.js"></script>
+    <script src="/js/logout.js"></script>
+</body>

@@ -1,0 +1,149 @@
+.container-cadastro {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: #f8fafc;
+}
+
+.card-cadastro {
+    margin-bottom: 28px;
+    padding: 24px;
+    border-radius: 14px;
+    background-color: var(--fluxy-dark);
+}
+
+.card-cadastro h1 {
+    margin: 0 0 25px;
+    color: #00ced1;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+#cadastroEmpresaForm {
+    padding: 30px;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 8px;
+}
+
+#cadastroEmpresaForm .form-label {
+    margin-bottom: 10px;
+    color: #0f172a;
+    font-size: 16px;
+}
+
+#cadastroEmpresaForm .form-control {
+    min-height: 47px;
+    padding: 10px 15px;
+    color: #0f172a;
+    background: #fff;
+    border: 1px solid #d7dce2;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+#cadastroEmpresaForm .form-control:focus {
+    border-color: #00ced1;
+    box-shadow: 0 0 0 3px rgb(0 206 209 / 15%);
+}
+
+#cadastroEmpresaForm .btn-cadastro {
+    width: 100%;
+    min-height: 47px;
+    padding: 10px 20px;
+    color: #fff;
+    background: #00c8cc;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    transition: background-color .2s ease;
+}
+
+#cadastroEmpresaForm .btn-cadastro:hover {
+    background: #00aeb2;
+}
+
+@media (max-width: 768px) {
+    .admin-sidebar {
+        flex-basis: 180px;
+        width: 180px;
+    }
+
+    .admin-main {
+        padding: 20px 16px;
+    }
+
+    .admin-main .admin-header {
+        margin-bottom: 28px;
+    }
+
+    .card-cadastro {
+        padding: 22px 16px;
+    }
+
+    #cadastroEmpresaForm {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        flex-basis: auto;
+    }
+}
+
+.btn-busca {
+    background-color: var(--fluxy-primary, #00CED1);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-busca:hover {
+    background-color: var(--fluxy-secondary, #67E8F9);
+    transform: translateY(-1px);
+}
+
+.btn-acao {
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-editar {
+    background-color: var(--fluxy-primary, #00CED1);
+}
+
+.btn-editar:hover {
+    background-color: var(--fluxy-secondary, #67E8F9);
+    transform: translateY(-2px);
+}
+
+.btn-excluir {
+    background-color: #EF4444;
+}
+
+.btn-excluir:hover {
+    background-color: #DC2626;
+    transform: translateY(-2px);
+}
+

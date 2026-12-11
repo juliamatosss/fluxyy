@@ -1,0 +1,355 @@
+
+@import url("variaveis.css");
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    flex-shrink: 0;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 30px;
+    background-color: #000;
+}
+
+.container-cadastro {
+    display: block;
+    width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+.card-cadastro {
+    width: 100%;
+    max-width: none;
+    padding: 28px 30px 35px;
+    background-color: #191B1F;
+    color: #F8FAFC;
+    border-radius: 18px;
+    box-shadow: none;
+}
+
+.card-cadastro h1 {
+    margin: 0 0 25px;
+    color: #00CED1;
+    font-size: 19px;
+    font-weight: 400;
+    text-align: left;
+}
+
+#cadastroForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.campo-cadastro {
+    min-width: 0;
+    margin: 0;
+}
+
+.campo-cadastro label {
+    display: block;
+    margin-bottom: 10px;
+    color: #0F172A;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.campo-cadastro input,
+.campo-cadastro select {
+    display: block;
+    width: 100%;
+    min-height: 47px;
+    padding: 10px 15px;
+    color: #0F172A;
+    background-color: #fff;
+    border: 1px solid #D7DCE2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.campo-cadastro input::placeholder {
+    color: #94A3B8;
+}
+
+.campo-cadastro input:focus,
+.campo-cadastro select:focus {
+    border-color: #00CED1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 206, 209, .15);
+}
+
+.campo-cadastro select:disabled {
+    background-color: #EAF7F7;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+#cadastroForm .btn-cadastro {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 47px;
+    margin-top: 0;
+    padding: 10px 20px;
+    color: #fff;
+    background-color: #00C8CC;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+#cadastroForm .btn-cadastro:hover {
+    background-color: #00AEB2;
+}
+
+@media (max-width: 900px) {
+    #cadastroForm {
+        grid-template-columns: 1fr;
+    }
+
+    #cadastroForm .btn-cadastro {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-main {
+        padding: 20px 16px;
+    }
+
+    .admin-main .admin-header {
+        margin-bottom: 28px;
+    }
+
+    .card-cadastro {
+        padding: 22px 16px;
+    }
+
+    #cadastroForm {
+        padding: 20px;
+    }
+}
+
+.btn-busca {
+    background-color: var(--fluxy-primary, #00CED1);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 0 8px 8px 0; 
+    padding: 10px 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-busca:hover {
+    background-color: var(--fluxy-secondary, #67E8F9);
+    transform: translateY(-1px);
+}
+
+.btn-acao {
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-editar {
+    background-color: var(--fluxy-primary, #00CED1);
+}
+
+.btn-editar:hover {
+    background-color: var(--fluxy-secondary, #67E8F9);
+    transform: translateY(-2px);
+}
+
+.btn-excluir {
+    background-color: #EF4444;
+}
+
+.btn-excluir:hover {
+    background-color: #DC2626;
+    transform: translateY(-2px);
+}
+
+#modalEditarUsuario .modal-dialog {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 820px;
+    min-height: calc(100% - 1rem);
+    margin: 0.5rem auto;
+}
+
+#modalEditarUsuario .modal-content {
+    width: 100%;
+    background: #191B1F;
+    color: #F8FAFC;
+    border: 1px solid rgba(0, 206, 209, 0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+#modalEditarUsuario .modal-header {
+    padding: 24px 30px;
+    background: #1D2025;
+    border-bottom: 1px solid rgba(103, 232, 249, 0.12);
+}
+
+#modalEditarUsuario .modal-title {
+    color: #00CED1;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+#modalEditarUsuario .btn-close {
+    filter: invert(1);
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+#modalEditarUsuario .btn-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+#modalEditarUsuario .modal-body {
+    padding: 28px 30px;
+}
+
+#modalEditarUsuario .modal-body .row {
+    row-gap: 20px;
+}
+
+#modalEditarUsuario .form-label {
+    display: block;
+    color: #67E8F9;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#modalEditarUsuario .form-control,
+#modalEditarUsuario .form-select {
+    min-height: 46px;
+    padding: 10px 14px;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+#modalEditarUsuario .form-control:focus,
+#modalEditarUsuario .form-select:focus {
+    border-color: #00CED1;
+    box-shadow: 0 0 0 3px rgba(0, 206, 209, 0.13);
+}
+
+#modalEditarUsuario .modal-footer {
+    display: flex;
+    gap: 10px;
+    padding: 18px 30px 26px;
+    border-top: 1px solid rgba(103, 232, 249, 0.12);
+}
+
+#modalEditarUsuario .modal-footer .btn {
+    min-height: 42px;
+    min-width: 110px;
+    padding: 9px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+#modalEditarUsuario .btn-secondary {
+    background: rgba(0, 206, 209, 0.08);
+    color: #67E8F9;
+    border: 1px solid rgba(0, 206, 209, 0.35);
+}
+
+#modalEditarUsuario .btn-secondary:hover {
+    background: rgba(0, 206, 209, 0.18);
+    color: #67E8F9;
+    border-color: #00CED1;
+}
+
+#modalEditarUsuario .btn-primary {
+    background: #00CED1;
+    color: #0F172A;
+    border: 1px solid #00CED1;
+}
+
+#modalEditarUsuario .btn-primary:hover {
+    background: #67E8F9;
+    border-color: #67E8F9;
+    color: #0F172A;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 576px) {
+
+    #modalEditarUsuario .modal-dialog {
+        min-height: calc(100% - 1rem);
+        margin: 0.5rem auto;
+    }
+
+    #modalEditarUsuario .modal-header {
+        padding: 20px;
+    }
+
+    #modalEditarUsuario .modal-body {
+        padding: 20px;
+    }
+
+    #modalEditarUsuario .modal-body .row {
+        row-gap: 16px;
+    }
+
+    #modalEditarUsuario .modal-footer {
+        padding: 16px 20px 20px;
+        flex-wrap: wrap;
+    }
+
+    #modalEditarUsuario .modal-footer .btn {
+        flex: 1;
+    }
+}
