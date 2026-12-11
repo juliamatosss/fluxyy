@@ -2328,7 +2328,8 @@ app.get("/agenda-geral", verificarLogin, (req, res) => {
             e.concluido
         FROM eventos e
         WHERE e.empresa_id = ?
-        AND e.data_inicio >= NOW()
+        AND e.data_fim >= NOW()
+        -- AND e.concluido = 0
     `;
 
     if (perfil === "admin_empresa") {
@@ -2345,14 +2346,16 @@ app.get("/agenda-geral", verificarLogin, (req, res) => {
             ${campos}
             AND (
                 e.usuario_id = ?
-                OR e.id IN (
-                    SELECT evento_id
-                    FROM eventos_setores
-                    WHERE setor_id = ?
+                OR EXISTS (
+                    SELECT 1
+                    FROM eventos_setores es
+                    WHERE es.evento_id = e.id
+                    AND es.setor_id = ?
                 )
-                OR e.id NOT IN (
-                    SELECT evento_id
-                    FROM eventos_setores
+                OR NOT EXISTS (
+                    SELECT 1
+                    FROM eventos_setores es
+                    WHERE es.evento_id = e.id
                 )
             )
             ORDER BY e.data_inicio ASC
